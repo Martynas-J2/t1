@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0c0a09;
+  --foreground: #f5f5f4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Žaidimo 3D drobė užima visą ekraną – išjungiame naršyklės žymėjimą ir slinkimą */
+body {
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* =====================================================================
+   Silkroad stiliaus HUD
+   ===================================================================== */
+.sr-panel {
+  background: linear-gradient(180deg, rgba(48, 37, 25, 0.94), rgba(22, 16, 11, 0.94));
+  border: 1px solid #8c6b30;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 2px rgba(201, 162, 74, 0.2),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+  color: #e9dcc0;
+}
+
+.sr-title {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e7c46a;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px #000;
+}
+
+.sr-bar {
+  position: relative;
+  height: 15px;
+  overflow: hidden;
+  background: #120d08;
+  border: 1px solid #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #6b5226;
+}
+.sr-bar > i {
+  display: block;
+  height: 100%;
+  transition: width 140ms linear;
+}
+.sr-bar > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+  font-variant-numeric: tabular-nums;
+}
+.sr-hp > i { background: linear-gradient(#f0624f, #a3231a); }
+.sr-mp > i { background: linear-gradient(#58a0ff, #1f4aa8); }
+.sr-xp > i { background: linear-gradient(#f4d86f, #a98a24); }
+
+.sr-slot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: linear-gradient(#2c2218, #110c07);
+  border: 1px solid #6b5226;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 10px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  user-select: none;
+}
+.sr-slot:hover { border-color: #e7c46a; }
+.sr-slot[data-empty="true"] { cursor: default; opacity: 0.55; }
+.sr-slot:hover[data-empty="true"] { border-color: #6b5226; }
+.sr-key {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #e7c46a;
+  text-shadow: 0 1px 2px #000;
+}
+.sr-count {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+.sr-cd {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.62);
+  clip-path: inset(var(--cd-top, 0%) 0 0 0);
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.sr-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e7c46a;
+  background: linear-gradient(#3a2d1d, #1a130c);
+  border: 1px solid #8c6b30;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.sr-btn:hover { color: #fff3c9; border-color: #e7c46a; }
+
+.sr-scroll::-webkit-scrollbar { width: 6px; }
+.sr-scroll::-webkit-scrollbar-thumb { background: #6b5226; border-radius: 3px; }
